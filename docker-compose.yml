@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:16
+    container_name: labs2-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: labs2
+    ports:
+      - "5432:5432"
