@@ -1,24 +1,41 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true, forbidNonWhitelisted: true }));
-  app.enableCors();
 
   const config = new DocumentBuilder()
-    .setTitle('Categories and Products API')
-    .setDescription('API to manage categories and products with relationships.')
+    .setTitle('Backend Labs API')
+    .setDescription('API с авторизацией через Keycloak OAuth 2.0')
     .setVersion('1.0')
-    .addTag('Categories')
-    .addTag('Products')
+    .addOAuth2({
+      type: 'oauth2',
+      flows: {
+        authorizationCode: {
+          authorizationUrl: 'http://localhost:8080/realms/Vlad/protocol/openid-connect/auth',
+          tokenUrl: 'http://localhost:8080/realms/Vlad/protocol/openid-connect/token',
+          scopes: { openid: 'OpenID', profile: 'Profile', email: 'Email' },
+        },
+        password: {
+          tokenUrl: 'http://localhost:8080/realms/Vlad/protocol/openid-connect/token',
+          scopes: { openid: 'OpenID' },
+        },
+        clientCredentials: {
+          tokenUrl: 'http://localhost:8080/realms/Vlad/protocol/openid-connect/token',
+          scopes: { openid: 'OpenID' },
+        },
+        implicit: {
+          authorizationUrl: 'http://localhost:8080/realms/Vlad/protocol/openid-connect/auth',
+          scopes: { openid: 'OpenID' },
+        },
+      },
+    })
     .build();
+
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
 
   await app.listen(3000);
-  console.log('API: http://localhost:3000/api');
 }
 bootstrap();
