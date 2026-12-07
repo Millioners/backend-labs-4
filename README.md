@@ -1,30 +1,20 @@
-# Лабораторна робота №2
-## Створення RestFull API за допомогою NestJS
+# Backend Labs — Лабораторна робота №4
+## Фесенко Владислав Юрійович
+## Група: 6.1213-2пі
+## Фреймворк авторизації OAuth 2.0
 
-**Виконав:** Фесенко Владислав Юрійович
-**Група:** 6.1213-2пі
-### Мета
-Опанування основних концепцій та паттернів розробки вебдодатків на прикладі фреймворку NestJS.
+### Опис
+Проєкт з налагодженням сервера аутентифікації та авторизації на базі **Keycloak**.
+Реалізовано захист API через OAuth 2.0 / OpenID Connect та документацію OpenAPI 3.
 
 ### Технології
-- NestJS + TypeScript
-- TypeORM + PostgreSQL
-- nestjs-paginate - пагінація
-- class-validator - валідація
-- @nestjs/swagger - документація OpenAPI
-- Docker + Docker Compose
-- @faker-js/faker - сидер для тестових даних
+- NestJS
+- Keycloak 26.8.2
+- PostgreSQL
+- Swagger / OpenAPI 3
+- Postman
 
-### Сутності
-**Category** - id, name, description, image, created_at, updated_at
-**Product** - id, name, description, price, image, category_id, created_at, updated_at
-
-Зв'язок: `Category 1:N Product`
-
-### Як запустити проєкт
-
+### Як запустити Keycloak
 ```bash
-npm install
-docker compose up -d
-npm run start:dev
-npm run seed
+cd keycloak-26.8.2/bin
+kc.bat start-dev
